@@ -1,0 +1,5 @@
+Nguyên nhân gốc rễ của việc client nhận về chuỗi [Movie@3a1b2c3d, ...] thay vì một chuỗi JSON hợp lệ đến từ hai điểm sai lầm trong đoạn code:
+
+Sử dụng toString() trực tiếp: Trong Java, khi bạn gọi movies.toString(), nó sẽ nối chuỗi dựa trên phương thức toString() của từng đối tượng bên trong List. Do class Movie chưa ghi đè (override) phương thức toString(), nó sẽ lấy mặc định từ lớp Object, trả về định dạng TênClass@MãHash (ví dụ: Movie@3a1b2c3d).
+
+Kiểu dữ liệu trả về sai & Bỏ qua cơ chế tự động của Spring: Endpoint đang được thiết lập để trả về kiểu String. Khi bạn dùng annotation @RestController, Spring Boot đã tích hợp sẵn một thư viện tên là Jackson (HttpMessageConverter) để tự động chuyển đổi (serialize) các Object hoặc List trong Java thành định dạng JSON. Bằng việc chủ động ép kiểu về String thủ công, bạn đã vô tình làm mất đi tính năng tuyệt vời này.
